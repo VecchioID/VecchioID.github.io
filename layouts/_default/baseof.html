@@ -40,6 +40,6 @@
     {{ if .IsPage }}<div id="progress"></div>{{ end }}
   </header>
   <main id="main">{{ block "main" . }}{{ end }}</main>
-  <footer class="shell footer"><span>© {{ now.Year }} {{ site.Params.author }}</span><a href="/posts/index.xml">RSS 订阅</a><a href="#top">返回顶部 ↑</a></footer>
+  <footer class="shell footer"><span>© {{ now.Year }} {{ site.Params.author }}</span><a href="/posts/index.xml">RSS 订阅</a><a href="{{ hugo.Data.profile.orcid }}" rel="me noopener" target="_blank">ORCID</a><a href="#top">返回顶部 ↑</a></footer>
 </body>
 </html>

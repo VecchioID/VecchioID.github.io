@@ -1,16 +1,39 @@
 # 写技术博客
 
-双击 `scripts/new-post.cmd`，输入短网址、标题、分类和标签。脚本会创建一篇文章及专属配图目录：
+文章使用标准 Markdown 和“一篇文章一个文件夹”的结构。你可以在 Windows、macOS、Linux、平板或手机上，用任何能编辑并提交 GitHub 文件的工具写作；不要求特定编辑器，也不要求运行仓库脚本。
+
+## 新建文章
+
+在仓库中新建：
 
     content/posts/my-topic/
     ├── index.md
     └── images/
         └── plot.png
 
-将文章图片放进该文章的 `images/` 目录，正文用相对路径引用：
+在 index.md 开头填写文章信息：
+
+    ---
+    title: "文章标题"
+    date: 2026-12-25
+    draft: true
+    summary: "一句话摘要"
+    categories: [AI Systems]
+    tags: [推理, 性能优化]
+    math: false
+    toc: true
+    ---
+
+正文用普通 Markdown。图片放在本篇文章的 images/ 目录，并用相对路径引用：
 
     ![实验曲线](images/plot.png)
 
-也可以使用 Hugo 图片 shortcode：`{{< figure src="images/plot.png" title="实验曲线" >}}`。文章和配图放在同一目录，提交整个目录即可。旧版 `static/posts/` 存档继续保留，不用搬动。
+相对路径随文章目录一起移动，在本地预览和 GitHub Pages 上都能解析。新文章配图不要放入 static/。
 
-运行 `scripts/preview.cmd` 本地预览；确认后把 `draft: true` 改为 `draft: false` 再推送。公式可在 front matter 中设 `math: true`，目录由 `toc: true` 控制。
+## 从浏览器或本地发布
+
+- **GitHub 网页**：创建 `content/posts/my-topic/index.md`，然后把图片上传到同目录的 `images/`。检查内容后提交。
+- **任意本地编辑器**：克隆仓库，编辑 Markdown 和图片，提交并推送到 `main`。
+- **可选本地预览**：安装 Hugo Extended 0.164.0 后运行 `hugo server -D`。本地预览不是发布前提。
+
+写完后把 `draft: true` 改为 `draft: false`。推送到 `main` 后，GitHub Actions 会自动部署。Windows 用户也可以把 `scripts/new-post.cmd` 当作创建模板的快捷方式；它不是必需步骤。旧版 `static/posts/` 存档继续保留。

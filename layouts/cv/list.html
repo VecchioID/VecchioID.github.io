@@ -3,7 +3,7 @@
   {{ $profile := hugo.Data.profile }}
   <header class="pagehead">
     <p class="label">Curriculum Vitae</p><h1>{{ site.Params.author }}</h1><p>{{ $profile.intro }}</p>
-    <div class="links">{{ partial "pdf.html" site.Params.cv_pdf }}<a href="{{ site.Params.github }}">{{ partial "icon.html" "github" }}github.com/VecchioID</a><button id="print">打印 / 保存为 PDF</button></div>
+    <div class="links">{{ partial "pdf.html" site.Params.cv_pdf }}<a href="{{ site.Params.github }}">{{ partial "icon.html" "github" }}github.com/VecchioID</a><a href="{{ $profile.orcid }}" rel="me noopener" target="_blank">ORCID 0000-0002-0883-1461</a><button id="print">打印 / 保存为 PDF</button></div>
   </header>
   {{ with $profile.work }}<section><h2>工作经历</h2>{{ partial "timeline.html" . }}</section>{{ end }}
   <section><h2>研究与工程实践</h2>{{ partial "timeline.html" $profile.practice }}</section>

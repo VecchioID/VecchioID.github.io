@@ -18,9 +18,7 @@ education:
   - period: 博士阶段
     title: 北京师范大学
     detail: 类脑智能方向，研究表示学习与视觉抽象推理。
-  - period: '2019'
-    title: 东北电力大学
-    detail: 本科毕业
+orcid: https://orcid.org/0000-0002-0883-1461
 skills:
   - title: 模型与算法
     detail: PyTorch · 表示学习 · 视觉推理 · 深度学习

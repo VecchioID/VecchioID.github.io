@@ -1,6 +1,6 @@
 # Kai Zhao · Vecchio
 
-Hugo Extended 0.164.0 · GitHub Pages。见 [技术博客写作指南](POSTING.md)。
+Hugo Extended 0.164.0 · GitHub Pages。见 [技术博客写作指南](POSTING.md)，可用任意 Markdown 编辑器或 GitHub 网页编辑。
 
 - `data/profile.yaml`：简介、工作经历、研究实践、教育与技能。没有工作条目时自动隐藏工作栏目。
 - `data/projects.yaml`、`data/publications.yaml`：开源项目与论文。

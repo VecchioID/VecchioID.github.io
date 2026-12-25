@@ -1,7 +1,7 @@
 {{ define "main" }}
 <div class="shell inner">
   {{ partial "head.html" . }}
-  <div class="docline"><h2>Kai Zhao · 个人履历</h2><div class="links"><a href="/cv/">网页简历 {{ partial "icon.html" "arrow" }}</a>{{ partial "pdf.html" site.Params.cv_pdf }}</div></div>
-  {{ partial "papers.html" hugo.Data.publications }}
+  <section class="docline"><div><h2>资料放在对应页面</h2><p>论文 PDF、DOI、代码和引用信息在研究页；简历文件在履历页。</p></div></section>
+  <div class="links"><a href="/research/">查看研究成果 →</a><a href="/cv/">查看个人履历 →</a></div>
 </div>
 {{ end }}

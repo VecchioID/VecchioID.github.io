@@ -26,7 +26,7 @@
     <div class="shell bar">
       <a class="brand" href="/"><img src="/assets/mark.svg" width="33" height="33" alt="">Vecchio</a>
       <nav id="nav" aria-label="主导航">
-        {{ range slice "" "research" "projects" "posts" "cv" "resources" }}
+        {{ range slice "" "research" "projects" "posts" "cv" }}
           {{ $p := site.GetPage (printf "/%s" .) }}
           <a href="{{ $p.RelPermalink }}" {{ if or (and $.IsHome (not .)) (and . (eq $.Section .)) }}aria-current="page"{{ end }}>{{ if . }}{{ $p.Title }}{{ else }}首页{{ end }}</a>
         {{ end }}

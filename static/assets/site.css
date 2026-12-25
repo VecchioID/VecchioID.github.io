@@ -39,10 +39,10 @@ p { color:var(--muted) }
 .tools>* { width:36px; height:36px; justify-content:center }
 .hero { position:relative; overflow:hidden; isolation:isolate; background:linear-gradient(110deg,var(--bg) 12%,var(--surface-2) 52%,var(--wash)); border-bottom:1px solid var(--line) }
 #field { position:absolute; width:63%; height:100%; right:0; top:0; z-index:-1; mask-image:linear-gradient(90deg,transparent,#000 33%) }
-.hero .shell { padding:76px 0 78px }
+.hero .shell { padding:48px 0 54px }
 .label { display:flex; align-items:center; gap:12px; font:bold 13px/1.5 Consolas,monospace; letter-spacing:1.6px; text-transform:uppercase }
 .label::before { content:''; width:30px; height:2px; background:currentColor }
-.hero h1 { font:bold clamp(68px,7.2vw,98px)/1.06 Arial,sans-serif; margin:16px 0 20px; letter-spacing:-.065em }
+.hero h1 { font:bold clamp(42px,5vw,68px)/1.08 Arial,sans-serif; margin:12px 0 16px; letter-spacing:-.055em }
 .intro { max-width:min(50%,515px); font-size:18px; line-height:1.9; color:var(--muted) }
 .actions { margin-top:30px; gap:14px }
 .btn { justify-content:center; padding:10px 21px; gap:9px; font-weight:600; font-size:15px; border:1px solid var(--line); border-radius:9px; background:var(--surface) }
@@ -175,9 +175,9 @@ h2 { font-size:26px; letter-spacing:-.02em }
 }
 @media(max-width:700px) {
   .shell { width:90% }
-  .hero .shell { padding:48px 0 146px }
+  .hero .shell { padding:34px 0 72px }
   #field { width:100%; height:170px; top:auto; bottom:-16px; mask-image:linear-gradient(transparent,#000 30%) }
-  .hero h1 { font-size:clamp(52px,15vw,72px) }
+  .hero h1 { font-size:clamp(38px,11vw,52px) }
   .label { font-size:11px }
   .intro { max-width:100% }
   .btn { padding:9px 15px }

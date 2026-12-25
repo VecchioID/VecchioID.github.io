@@ -1,0 +1,7 @@
+{{ define "main" }}
+<div class="shell inner">
+  {{ partial "head.html" . }}
+  <div class="docline"><h2>Kai Zhao · 个人履历</h2><div class="links"><a href="/cv/">网页简历 {{ partial "icon.html" "arrow" }}</a>{{ partial "pdf.html" site.Params.cv_pdf }}</div></div>
+  {{ partial "papers.html" hugo.Data.publications }}
+</div>
+{{ end }}

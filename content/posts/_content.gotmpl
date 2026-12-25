@@ -1,0 +1,26 @@
+{{/* Retain the original URLs, headings and embedded equation data. */}}
+{{ range hugo.Data.legacy_posts }}
+  {{ $html := os.ReadFile (printf "static%sindex.html" .url) }}
+  {{ $body := index (split $html `id="content">`) 1 }}
+  {{ $body = index (split $body `</div><div class="post-footer`) 0 }}
+  {{ if not $body }}{{ errorf "Missing archive content: %s" .url }}{{ end }}
+  {{ $body = replaceRE `src="/svg/loading.min.svg"\s+data-src=` `loading="lazy" src=` $body }}
+  {{ $math := strings.Contains $body `<data ` }}
+  {{ if $math }}
+    {{ $config := index (split (index (split $html `window.config=`) 1) `;</script>`) 0 | transform.Unmarshal }}
+    {{ range $id, $tex := $config.data }}
+      {{/* A formula may itself contain a nested data placeholder. */}}
+      {{ $value := $tex }}
+      {{ if strings.Contains $value `<data ` }}
+        {{ range $key, $inner := $config.data }}
+          {{ $value = replace $value (printf `<data id="%s" data-raw></data>` $key) $inner }}
+        {{ end }}
+      {{ end }}
+      {{ $body = replace $body (printf `<data id="%s" data-raw></data>` $id) (htmlEscape $value) }}
+    {{ end }}
+  {{ end }}
+  {{ $body = replaceRE `<(/?)h1\b` `<${1}h2` $body }}
+  {{ $params := dict "tags" .tags "categories" (slice .category) "math" $math }}
+  {{ $content := dict "mediaType" "text/html" "value" $body }}
+  {{ $.AddPage (dict "path" (path.Base .url) "url" .url "dates" (dict "date" (time.AsTime .date)) "title" .title "params" $params "content" $content) }}
+{{ end }}

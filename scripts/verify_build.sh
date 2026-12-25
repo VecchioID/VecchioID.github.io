@@ -8,6 +8,7 @@ for f in \
   "$OUT/posts/index.html" \
   "$OUT/research/index.html" \
   "$OUT/projects/index.html" \
+  "$OUT/resources/index.html" \
   "$OUT/cv/index.html"; do
   [[ -f "$f" ]] || { echo "ERROR: generated page missing: $f"; exit 1; }
 done
@@ -22,7 +23,7 @@ while IFS= read -r url; do
   rel="${url#/}"
   rel="${rel%/}"
   f="$OUT/${rel}/index.html"
-  if [[ -f "$f" ]]; then
+  if [[ -f "$f" ]] && grep -q "article-body" "$f"; then
     echo " OK legacy: $url"
   else
     echo "ERROR: built site is missing legacy post: $url"

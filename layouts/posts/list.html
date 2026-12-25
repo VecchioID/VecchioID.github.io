@@ -1,34 +1,14 @@
 {{ define "main" }}
-<section class="page-head shell blog-head">
-  <div>
-    <p class="eyebrow">Blog</p>
-    <h1>Writing</h1>
+<div class="shell inner">
+  {{ partial "head.html" . }}
+  {{ $cats := slice }}
+  {{ range .RegularPages }}{{ range .Params.categories }}{{ $cats = $cats | append . }}{{ end }}{{ end }}
+  <div class="filters" hidden>
+    <label>{{ partial "icon.html" "search" }}<input type="search" id="search" placeholder="搜索文章、分类、标签…" aria-label="搜索文章"></label>
+    <select id="category" aria-label="按分类筛选"><option value="">全部分类</option>{{ range sort (uniq $cats) }}<option>{{ . }}</option>{{ end }}</select>
+    <span id="count" role="status"></span>
+    <button id="reset" hidden>清空筛选</button>
   </div>
-  <p class="page-lede">New articles are written in Markdown and deployed automatically. Earlier posts remain available at their original URLs and retain their original assets.</p>
-</section>
-
-<section class="section shell">
-  {{ if .Pages }}
-  <div class="section-heading split-heading">
-    <div><p class="eyebrow">New</p><h2>Markdown posts</h2></div>
-    <span class="section-note">Written in Markdown · auto-deployed</span>
-  </div>
-  <div class="writing-list elevated-list">
-    {{ range .Pages.ByDate.Reverse }}
-      <a class="writing-row" href="{{ .RelPermalink }}"><time>{{ .Date.Format "2006-01-02" }}</time><strong>{{ .Title }}</strong><span>→</span></a>
-    {{ end }}
-  </div>
-  {{ end }}
-
-  <div class="section-heading archive-heading"><p class="eyebrow">Preserved</p><h2>Legacy archive</h2></div>
-  <div class="archive-list">
-    {{ range hugo.Data.legacy_posts }}
-    <article class="archive-row">
-      <time>{{ .date }}</time>
-      <div><h3><a href="{{ .url }}">{{ .title }}</a></h3><p>{{ .category }}{{ with .tags }} · {{ delimit . " / " }}{{ end }}</p></div>
-      <a href="{{ .url }}" aria-label="Open {{ .title }}">→</a>
-    </article>
-    {{ end }}
-  </div>
-</section>
+  {{ range .RegularPages.ByDate.Reverse }}{{ partial "post.html" . }}{{ end }}
+</div>
 {{ end }}

@@ -1,7 +1,7 @@
 ---
 title: "Understanding Flash Attention"
 date: 2026-08-07T12:00:00+08:00
-summary: "IO-aware attention, online softmax and tiling."
+summary: "一则关于 Online Softmax 如何更新最大值的简短笔记。"
 tags:
   - LLM
   - CUDA
@@ -11,14 +11,10 @@ categories:
 math: true
 ---
 
-# Flash Attention
-
-正文从这里开始。
-
 ## Online Softmax
 
 $$
 m_i = \max(m_{i-1}, x_i)
 $$
 
-...
+其中 $m_i$ 表示前 $i$ 个分数中的最大值。逐块计算时，只需比较上一块保留的最大值和当前块的最大值，无需重新扫描之前的分数。

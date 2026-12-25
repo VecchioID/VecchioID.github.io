@@ -1,5 +1,14 @@
 {{ define "main" }}
-<section class="cv-page shell prose">
-  {{ .Content }}
-</section>
+<div class="shell inner cv">
+  {{ $profile := hugo.Data.profile }}
+  <header class="pagehead">
+    <p class="label">Curriculum Vitae</p><h1>{{ site.Params.author }}</h1><p>{{ $profile.intro }}</p>
+    <div class="links">{{ partial "pdf.html" site.Params.cv_pdf }}<a href="{{ site.Params.github }}">{{ partial "icon.html" "github" }}github.com/VecchioID</a><button id="print">打印 / 保存为 PDF</button></div>
+  </header>
+  {{ with $profile.work }}<section><h2>工作经历</h2>{{ partial "timeline.html" . }}</section>{{ end }}
+  <section><h2>研究与工程实践</h2>{{ partial "timeline.html" $profile.practice }}</section>
+  <section><h2>教育背景</h2>{{ partial "timeline.html" $profile.education }}</section>
+  <section><h2>技术能力</h2>{{ range $profile.skills }}<p><strong>{{ .title }}</strong>　{{ .detail }}</p>{{ end }}</section>
+  <section><h2>学术成果</h2>{{ partial "papers.html" hugo.Data.publications }}</section>
+</div>
 {{ end }}

@@ -1,20 +1,20 @@
 - title: "nano-npu-profile"
   url: "https://github.com/VecchioID/nano-npu-profile"
   label: "Accelerator Performance"
-  description: "A practical profiling and performance-debugging methodology covering bandwidth and compute baselines, Roofline analysis, operator optimization, model-level profiling, bottleneck diagnosis, Triton, and advanced kernel topics."
+  description: 在 NVIDIA Thor 上测量带宽和算力，用 Roofline 定位性能瓶颈，对比矩阵乘法的分块与 WMMA 实现。
   tags: ["NPU/GPU", "Profiling", "Roofline", "Kernel"]
 - title: "nano_deepspeed"
   url: "https://github.com/VecchioID/nano_deepspeed"
   label: "LLM Systems"
-  description: "A compact learning and implementation project covering training-memory analysis, LLM parallel strategies, DeepSpeed ZeRO, framework selection, and hands-on distributed-training experiments."
+  description: 从显存占用推导到 ZeRO 分片实现，用小规模实验理解大模型训练中的并行与通信开销。
   tags: ["LLM", "DeepSpeed", "Distributed Training"]
 - title: "ICNet"
   url: "https://github.com/VecchioID/ICNet"
   label: "Representation Learning"
-  description: "Source code for Learning Diversified Representations for Visual Abstract Reasoning."
+  description: 通过信息竞争学习互补的视觉表征，研究模型在分布外关系推理任务中的泛化能力。
   tags: ["Visual Reasoning", "Representation Learning"]
 - title: "DRNet"
   url: "https://github.com/VecchioID/DRNet"
   label: "Visual Abstract Reasoning"
-  description: "Research code for Raven-style visual abstract reasoning and RPM experiments."
+  description: 用双通路网络求解瑞文矩阵，提供 PyTorch 实验代码与模型检查点。
   tags: ["RPM", "PyTorch", "Reasoning"]

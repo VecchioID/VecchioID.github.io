@@ -1,0 +1,5 @@
+<a class="post" href="{{ .RelPermalink }}" data-tags="{{ with .Params.tags }}{{ delimit . " " }}{{ end }} {{ .Params.summary }}" data-categories="{{ .Params.categories | default slice | jsonify }}">
+  <time>{{ if .Draft }}草稿{{ else }}{{ .Date.Format "2006-01-02" }}{{ end }}</time>
+  <strong>{{ .Title }}</strong>
+  <span>{{ with .Params.categories }}{{ delimit . " · " }}{{ end }}</span>{{ partial "icon.html" "arrow" }}
+</a>

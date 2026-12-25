@@ -1,0 +1,6 @@
+{{ range . }}
+  <div class="event">
+    <span>{{ .period }}</span>
+    <div><h3>{{ with .url }}<a href="{{ . }}">{{ end }}{{ .title }}{{ if .url }} {{ partial "icon.html" "arrow" }}</a>{{ end }}</h3><p>{{ .detail }}</p></div>
+  </div>
+{{ end }}

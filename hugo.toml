@@ -1,26 +1,41 @@
 baseURL = 'https://vecchioid.github.io/'
-languageCode = 'zh-cn'
+locale = 'zh-CN'
 title = 'Kai Zhao | Vecchio'
-enableRobotsTXT = true
-summaryLength = 38
+hasCJKLanguage = true
 disableKinds = ['taxonomy', 'term']
-
-[pagination]
-  pagerSize = 10
 
 [permalinks]
   posts = '/posts/:slug/'
 
 [markup]
-  [markup.goldmark]
-    [markup.goldmark.renderer]
-      unsafe = true
+  [markup.goldmark.renderer]
+    unsafe = true
+  [markup.goldmark.extensions.passthrough]
+    enable = true
+    [markup.goldmark.extensions.passthrough.delimiters]
+      block = [['$$', '$$'], ['\[', '\]']]
+      inline = [['\(', '\)'], ['$', '$']]
   [markup.highlight]
-    noClasses = false
-    lineNos = false
+    style = 'github-dark'
     tabWidth = 4
+  [markup.tableOfContents]
+    startLevel = 1
+    endLevel = 3
 
 [params]
   author = 'Kai Zhao'
   github = 'https://github.com/VecchioID'
-  description = 'Research · Engineering · Notes — brain-inspired intelligence, representation learning, visual reasoning, and efficient AI systems.'
+  cv_pdf = '/docs/Kai-Zhao-CV.pdf'
+  description = 'Kai Zhao 的个人主页，分享视觉抽象推理、表示学习、大模型训练和 GPU/NPU 性能优化的研究与实践。'
+
+# The content adapter reads the preserved archive; publish only its new rendering.
+[[module.mounts]]
+  source = 'static'
+  target = 'static'
+  files = ['! posts/**', '**']
+[[module.mounts]]
+  source = 'static/posts/page'
+  target = 'static/posts/page'
+
+[security]
+  allowContent = ['^text/(html|markdown|plain)$']

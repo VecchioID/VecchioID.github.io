@@ -1,19 +1,10 @@
-# VecchioID.github.io
+# Kai Zhao · Vecchio
 
-Personal research website built with Hugo and deployed by GitHub Actions.
+Hugo Extended 0.164.0 · GitHub Pages。见 [技术博客写作指南](POSTING.md)。
 
-## Important
+- `data/profile.yaml`：简介、工作经历、研究实践、教育与技能。没有工作条目时自动隐藏工作栏目。
+- `data/projects.yaml`、`data/publications.yaml`：开源项目与论文。
+- 将可公开的 PDF 放在 `static/docs/`，使用 `Kai-Zhao-CV.pdf`、`ICNet.pdf`、`DRNet.pdf`。页面自动显示现有文件的预览和下载链接；更换路径时修改 `hugo.toml` 的 `cv_pdf` 或论文的 `pdf`。文件名大小写必须一致，路径以 `/docs/` 开头。
+- `static/posts/` 保留旧文章源文件，`content/posts/_content.gotmpl` 提取正文并沿用旧 URL。`data/legacy_posts.yaml` 是归档索引。
 
-This source tree expects the old Blog archive to be physically embedded under `static/posts/`.
-Do not copy the `site/` directory into the repository by itself on the first migration.
-Use the top-level `install.sh` from the one-click package; it preserves and verifies the legacy archive before replacing the working tree.
-
-After migration:
-
-- `content/posts/` = future Markdown posts
-- `static/posts/` = preserved legacy HTML posts
-- `layouts/` = new site templates
-- `static/assets/` = new visual theme
-- `.github/workflows/deploy.yml` = automatic GitHub Pages build/deploy
-
-Run `./scripts/preflight.sh` before pushing if you want a local integrity check.
+本地运行 `hugo server -D`。发布前执行 `hugo --gc --minify`，推送到 main 触发 `.github/workflows/deploy.yml`。

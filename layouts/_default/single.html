@@ -1,19 +1,17 @@
 {{ define "main" }}
-<article class="article shell-narrow">
-  <header class="article-head">
-    <a class="back-link" href="/posts/">← Blog</a>
-    <p class="eyebrow">Writing</p>
+<article class="shell inner reader">
+  <header class="pagehead">
+    <a href="/posts/">← 技术博客</a>
     <h1>{{ .Title }}</h1>
-    <div class="article-meta">
-      <time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "2006-01-02" }}</time>
-      {{ with .Params.categories }}<span>{{ delimit . " · " }}</span>{{ end }}
-      <span>{{ .ReadingTime }} min read</span>
-    </div>
-    {{ with .Params.summary }}<p class="article-summary">{{ . }}</p>{{ end }}
+    <p class="meta">{{ if .Draft }}草稿 · 仅预览{{ else }}{{ .Date.Format "2006-01-02" }}{{ end }} · {{ .ReadingTime }} 分钟阅读 {{ range .Params.categories }} · <a href="/posts/?category={{ . }}">{{ . }}</a>{{ end }}</p>
+    {{ with .Params.summary }}<p>{{ . }}</p>{{ end }}
   </header>
-  <div class="prose article-body">{{ .Content }}</div>
-  {{ with .Params.tags }}
-  <footer class="article-tags"><span>Tags</span>{{ range . }}<span class="tag">{{ . }}</span>{{ end }}</footer>
-  {{ end }}
+  {{ if ne .Params.toc false }}<details id="toc" hidden><summary>本文目录</summary></details>{{ end }}
+  <div class="article-body">{{ .Content }}</div>
+  <div class="tags">{{ range .Params.tags }}<a href="/posts/?q={{ . }}"># {{ . }}</a>{{ end }}</div>
+  <nav class="siblings" aria-label="其他文章">
+    {{ with .PrevInSection }}<a href="{{ .RelPermalink }}">← {{ .Title }}</a>{{ end }}
+    {{ with .NextInSection }}<a href="{{ .RelPermalink }}">{{ .Title }} →</a>{{ end }}
+  </nav>
 </article>
 {{ end }}

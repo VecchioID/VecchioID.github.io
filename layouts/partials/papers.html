@@ -1,0 +1,17 @@
+{{ range . }}
+<article class="paper">
+  {{ with .image }}<img src="{{ . }}" alt="" width="240" height="144">{{ end }}
+  <div>
+    <span class="venue">{{ .venue }} {{ .year }}</span>
+    <h3><a href="https://doi.org/{{ .doi }}" target="_blank" rel="noopener">{{ .title }}</a></h3>
+    <p class="authors">{{ range $i, $name := split .authors ", " }}{{ if $i }}, {{ end }}{{ if eq $name site.Params.author }}<strong>{{ $name }}</strong>{{ else }}{{ $name }}{{ end }}{{ end }}</p>
+    {{ if eq page.Section "research" }}<p>{{ .summary }}</p>{{ end }}
+    <div class="links">
+      {{ partial "pdf.html" .pdf }}
+      <a href="https://doi.org/{{ .doi }}" target="_blank" rel="noopener">{{ partial "icon.html" "file" }}论文</a>
+      {{ with .code }}<a href="{{ . }}" target="_blank" rel="noopener">{{ partial "icon.html" "github" }}代码</a>{{ end }}
+      <button data-copy="{{ .authors }}. {{ .title }}. {{ .citation }} https://doi.org/{{ .doi }}">{{ partial "icon.html" "copy" }}<span>复制引用</span></button>
+    </div>
+  </div>
+</article>
+{{ end }}

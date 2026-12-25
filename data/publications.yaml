@@ -1,0 +1,20 @@
+- title: Learning diversified representations for visual abstract reasoning
+  venue: Artificial Intelligence Review
+  year: 2025
+  authors: Kai Zhao, Yao Zhu, Bailu Si
+  citation: Artificial Intelligence Review 58, 372 (2025).
+  doi: 10.1007/s10462-025-11372-x
+  code: https://github.com/VecchioID/ICNet
+  pdf: /docs/ICNet.pdf
+  image: /assets/icnet.svg
+  summary: ICNet 通过互信息约束，让两组表征学习彼此难以预测的特征，再将互补信息交给规则提取模块，用于推断图形之间的抽象关系。
+- title: Learning Visual Abstract Reasoning through Dual-Stream Networks
+  venue: AAAI
+  year: 2024
+  authors: Kai Zhao, Chang Xu, Bailu Si
+  citation: Proceedings of the AAAI Conference on Artificial Intelligence, 38(15), 16979–16988 (2024).
+  doi: 10.1609/aaai.v38i15.29641
+  code: https://github.com/VecchioID/DRNet
+  pdf: /docs/DRNet.pdf
+  image: /assets/drnet.svg
+  summary: DRNet 借鉴视觉系统的双通路假说，分别提取局部特征与空间信息。模型将两者融合，从上下文图形和候选项中提取规则，求解瑞文矩阵。

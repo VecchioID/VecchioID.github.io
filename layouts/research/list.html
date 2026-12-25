@@ -1,0 +1,6 @@
+{{ define "main" }}
+<div class="shell inner">
+  {{ partial "head.html" . }}
+  {{ partial "papers.html" hugo.Data.publications }}
+</div>
+{{ end }}

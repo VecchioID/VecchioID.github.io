@@ -1,0 +1,30 @@
+intro: 我研究表示学习与视觉抽象推理，也关注大模型的分布式训练、GPU / NPU 性能分析与算子优化。
+# 按时间倒序填写，保存后首页和履历会同步更新。
+work: []
+# work:
+#   - period: '2025 — 至今'
+#     title: 公司名称 · 职位
+#     detail: 负责的项目、技术难点和可公开的结果
+practice:
+  - period: '2026'
+    title: AI 系统与性能优化
+    detail: 开源 nano-npu-profile 和 nano_deepspeed，记录从算子性能分析到分布式训练的实验。
+    url: /projects/
+  - period: '2024 — 2025'
+    title: 视觉抽象推理研究
+    detail: 以第一作者发表 DRNet 和 ICNet 两项研究，探索双通路视觉处理与互补表征学习。
+    url: /research/
+education:
+  - period: 博士阶段
+    title: 北京师范大学
+    detail: 类脑智能方向，研究表示学习与视觉抽象推理。
+  - period: '2019'
+    title: 东北电力大学
+    detail: 本科毕业
+skills:
+  - title: 模型与算法
+    detail: PyTorch · 表示学习 · 视觉推理 · 深度学习
+  - title: 训练与性能
+    detail: DeepSpeed · ZeRO · Roofline · GPU / NPU Profiling
+  - title: 编程与实验
+    detail: Python · MATLAB · Linux

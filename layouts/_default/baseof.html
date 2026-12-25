@@ -1,47 +1,45 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="auto">
+<html lang="zh-CN">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="color-scheme" content="light dark">
-  <meta name="theme-color" content="#f7f6f2">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
   <title>{{ if .IsHome }}{{ site.Title }}{{ else }}{{ .Title }} | {{ site.Params.author }}{{ end }}</title>
-  <meta name="description" content="{{ with .Description }}{{ . }}{{ else }}{{ site.Params.description }}{{ end }}">
-  <link rel="stylesheet" href="/assets/site.css">
-  {{ with .OutputFormats.Get "rss" }}<link rel="alternate" type="application/rss+xml" href="{{ .RelPermalink }}" title="{{ site.Title }}">{{ end }}
-  {{ if .Params.math }}
+  <meta name="description" content="{{ .Description | default .Params.summary | default site.Params.description }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <link rel="icon" href="/assets/mark.svg">
+  <link rel="alternate" type="application/rss+xml" href="/posts/index.xml" title="技术博客">
   <script>
-    window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$','$$'], ['\\[','\\]']] } };
+    let mode;
+    try { mode = localStorage.getItem('vecchio-theme') } catch {}
+    document.documentElement.dataset.theme = mode || (matchMedia('(prefers-color-scheme: dark)').matches ? 'dark' : 'light');
   </script>
-  <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+  <link rel="stylesheet" href="/assets/site.css">
+  <script defer src="/assets/site.js"></script>
+  {{ if .Params.math }}
+    <script>window.MathJax={tex:{inlineMath:[['$','$'],['\\(','\\)']]},options:{ignoreHtmlClass:'no-math',processHtmlClass:'article-body'}};</script>
+    <script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
   {{ end }}
 </head>
-<body>
-  <div id="reading-progress" class="reading-progress" aria-hidden="true"></div>
-  <header class="site-header">
-    <div class="shell nav">
-      <a class="brand" href="/">Vecchio<span class="brand-dot">.</span></a>
-      <nav class="nav-links" aria-label="Primary navigation">
-        <a href="/research/"{{ if eq .Section "research" }} class="active"{{ end }}>Research</a>
-        <a href="/projects/"{{ if eq .Section "projects" }} class="active"{{ end }}>Projects</a>
-        <a href="/posts/"{{ if eq .Section "posts" }} class="active"{{ end }}>Blog</a>
-        <a href="/cv/"{{ if eq .Section "cv" }} class="active"{{ end }}>CV</a>
-        <a href="https://github.com/VecchioID">GitHub</a>
-        <button id="theme-toggle" class="icon-button" aria-label="切换明暗主题" title="Toggle theme">◐</button>
+<body class="no-math" id="top">
+  <a class="skip" href="#main">跳到正文</a>
+  <header class="header">
+    <div class="shell bar">
+      <a class="brand" href="/"><img src="/assets/mark.svg" width="33" height="33" alt="">Vecchio</a>
+      <nav id="nav" aria-label="主导航">
+        {{ range slice "" "research" "projects" "posts" "cv" "resources" }}
+          {{ $p := site.GetPage (printf "/%s" .) }}
+          <a href="{{ $p.RelPermalink }}" {{ if or (and $.IsHome (not .)) (and . (eq $.Section .)) }}aria-current="page"{{ end }}>{{ if . }}{{ $p.Title }}{{ else }}首页{{ end }}</a>
+        {{ end }}
       </nav>
+      <div class="tools">
+        <a href="{{ site.Params.github }}" aria-label="GitHub" target="_blank" rel="noopener">{{ partial "icon.html" "github" }}</a>
+        <button id="theme" aria-label="切换明暗主题">{{ partial "icon.html" "moon" }}{{ partial "icon.html" "sun" }}</button>
+        <button id="menu" aria-controls="nav" aria-expanded="false" aria-label="导航菜单">{{ partial "icon.html" "menu" }}{{ partial "icon.html" "close" }}</button>
+      </div>
     </div>
+    {{ if .IsPage }}<div id="progress"></div>{{ end }}
   </header>
-
-  <main>
-    {{ block "main" . }}{{ end }}
-  </main>
-
-  <footer class="site-footer">
-    <div class="shell footer-row">
-      <span>© {{ now.Year }} Kai Zhao</span>
-      <span>Research · Engineering · Notes</span>
-    </div>
-  </footer>
-  <script src="/assets/site.js"></script>
+  <main id="main">{{ block "main" . }}{{ end }}</main>
+  <footer class="shell footer"><span>© {{ now.Year }} {{ site.Params.author }}</span><a href="/posts/index.xml">RSS 订阅</a><a href="#top">返回顶部 ↑</a></footer>
 </body>
 </html>

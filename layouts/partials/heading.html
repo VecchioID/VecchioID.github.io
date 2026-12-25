@@ -1,0 +1,4 @@
+<div class="heading">
+  <h2>{{ partial "icon.html" .icon }}{{ .title }} <small>{{ .en }}</small></h2>
+  {{ with .url }}<a href="{{ . }}">{{ $.more }} {{ partial "icon.html" "arrow" }}</a>{{ end }}
+</div>

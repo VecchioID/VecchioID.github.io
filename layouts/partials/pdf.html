@@ -1,0 +1,6 @@
+{{ with . }}
+  {{ if os.FileExists (printf "static%s" .) }}
+    <a href="{{ . }}" target="_blank" rel="noopener">{{ partial "icon.html" "file" }}在线阅读 PDF</a>
+    <a href="{{ . }}" download>{{ partial "icon.html" "download" }}下载 PDF</a>
+  {{ end }}
+{{ end }}

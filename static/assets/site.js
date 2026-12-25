@@ -17,6 +17,14 @@
   };
   $('#print')?.addEventListener('click', () => window.print());
 
+  document.querySelectorAll('.paper-film').forEach(film => {
+    const pauseIfHidden = () => {
+      if (!film.getClientRects().length) film.querySelector('video').pause();
+    };
+    window.addEventListener('hashchange', pauseIfHidden);
+    matchMedia('(max-width:959px)').addEventListener('change', pauseIfHidden);
+  });
+
   const search = $('#search');
   if (search) {
     const select = $('#category');

@@ -62,7 +62,7 @@
   citation: Computational Intelligence and Neuroscience 2019, 5627156 (2019).
   doi: 10.1155/2019/5627156
   pdf: /docs/papers/motor-imagery-eeg-2019.pdf
-  summary: 同样是想象左手、右手、脚或舌的运动，不同人最容易区分的动作并不相同。我们按每个人的分类表现安排决策树的判断顺序，并比较了两种基于黎曼几何的分类方法。
+  summary: 用黎曼几何表征脑电，按每位受试者最易区分的动作构建决策树。
   video:
     id: eeg-method
     title: 从脑电识别运动想象

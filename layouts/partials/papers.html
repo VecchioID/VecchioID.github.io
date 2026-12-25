@@ -1,6 +1,6 @@
 {{ $papers := sort . "year" "desc" }}
 {{ range $index, $paper := $papers }}
-<article class="paper">
+<article class="paper"{{ with $paper.video }} id="paper-{{ .id }}"{{ end }}>
   <div class="paper-index" aria-hidden="true">{{ printf "%02d" (add $index 1) }}</div>
   <div class="paper-main">
     <div class="paper-head"><span class="venue">{{ $paper.venue }}</span><span class="paper-year">{{ $paper.year }}</span></div>
@@ -12,25 +12,28 @@
       {{ with $paper.pdf }}{{ if fileExists (printf "static%s" .) }}{{ partial "pdf.html" . }}{{ else }}<span class="pdf-unavailable">论文 PDF 未存档</span>{{ end }}{{ else }}<span class="pdf-unavailable">论文 PDF 未存档</span>{{ end }}
       <a href="https://doi.org/{{ $paper.doi }}" target="_blank" rel="noopener">{{ partial "icon.html" "external" }}DOI / 出版页</a>
       {{ with $paper.code }}<a href="{{ . }}" target="_blank" rel="noopener">{{ partial "icon.html" "github" }}代码</a>{{ end }}
-      {{ with $paper.video }}<a href="/research/#{{ .id }}">{{ partial "icon.html" "play" }}方法动画 · {{ .duration }}</a>{{ end }}
+      {{ with $paper.video }}<a class="film-open" href="/research/#{{ .id }}">{{ partial "icon.html" "play" }}方法动画 · {{ .duration }}</a>{{ end }}
       <button data-copy="{{ $paper.authors }}. {{ $paper.title }}. {{ $paper.citation }} https://doi.org/{{ $paper.doi }}">{{ partial "icon.html" "copy" }}<span>复制引用</span></button>
     </div>
-    {{ if eq page.Section "research" }}
-      {{ with $paper.video }}
-        {{ $base := printf "/research/%s" .id }}
-        <figure class="paper-film" id="{{ .id }}">
-          <video controls playsinline preload="none" width="1920" height="1080" aria-label="{{ .title }}，中文无声动画" poster="{{ $base }}.jpg" src="{{ $base }}.mp4">
-            <a href="{{ $base }}.mp4">观看 MP4 视频</a>
-          </video>
-          <figcaption>
-            <div class="film-meta"><strong>{{ .title }} · {{ .duration }}</strong><a class="film-link" href="{{ $base }}.mp4" download>{{ partial "icon.html" "download" }}下载 MP4</a></div>
-            <p>中文无声动画。{{ .description }}</p>
-            <details><summary>阅读视频文字版</summary>{{ .transcript | markdownify }}</details>
-          </figcaption>
-        </figure>
-      {{ end }}
-    {{ end }}
   </div>
+  {{ if eq page.Section "research" }}
+    {{ with $paper.video }}
+      {{ $base := printf "/research/%s" .id }}
+      <figure class="paper-film" id="{{ .id }}">
+        <video controls playsinline preload="none" width="288" height="162" aria-label="{{ .title }}，中文无声动画" poster="{{ $base }}.jpg" src="{{ $base }}.mp4">
+          <a href="{{ $base }}.mp4">观看 MP4 视频</a>
+        </video>
+        <figcaption>
+          <div class="film-meta">
+            <span>方法动画 · {{ .duration }}</span>
+            <a class="film-link" href="{{ $base }}.mp4" download>{{ partial "icon.html" "download" }}下载 MP4</a>
+            <a class="film-link film-close" href="#paper-{{ .id }}">收起</a>
+          </div>
+          <details><summary>阅读视频文字版</summary><p>中文无声动画。{{ .description }}</p>{{ .transcript | markdownify }}</details>
+        </figcaption>
+      </figure>
+    {{ end }}
+  {{ end }}
 </article>
 {{ end }}
 

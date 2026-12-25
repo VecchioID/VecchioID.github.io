@@ -1,32 +1,15 @@
 {{ define "main" }}
-<section class="hero">
-  <canvas id="field" aria-hidden="true"></canvas>
-  <div class="shell">
-    <p class="label">AI Researcher &amp; Engineer</p>
-    <h1>{{ site.Params.author }}<span>.</span></h1>
-    <p class="intro">{{ hugo.Data.profile.intro }}</p>
-    <div class="actions">
-      <a class="btn primary" href="/cv/">{{ partial "icon.html" "file" }}个人履历</a>
-      <a class="btn" href="{{ site.Params.github }}" target="_blank" rel="noopener">{{ partial "icon.html" "github" }}GitHub {{ partial "icon.html" "external" }}</a>
-    </div>
-  </div>
-</section>
-<div class="shell home">
-  <section>
-    {{ partial "heading.html" (dict "title" "学术成果" "en" "Publications" "icon" "book" "url" "/research/" "more" "全部研究") }}
-    {{ partial "papers.html" (first 2 hugo.Data.publications) }}
-  </section>
-  <section>
-    {{ partial "heading.html" (dict "title" "开源项目" "en" "Projects" "icon" "code" "url" "/projects/" "more" "全部项目") }}
-    {{ partial "projects.html" (first 2 hugo.Data.projects) }}
-  </section>
-  <section>
-    {{ partial "heading.html" (dict "title" "个人经历" "en" "Experience" "icon" "work" "url" "/cv/" "more" "完整履历") }}
-    {{ partial "timeline.html" (hugo.Data.profile.work | default hugo.Data.profile.practice) }}
-  </section>
-  <section>
-    {{ partial "heading.html" (dict "title" "技术博客" "en" "Writing" "icon" "write" "url" "/posts/" "more" "全部文章") }}
-    {{ range first 4 (where site.RegularPages "Section" "posts").ByDate.Reverse }}{{ partial "post.html" . }}{{ end }}
-  </section>
+{{ $profile := hugo.Data.profile }}
+{{ $papers := sort hugo.Data.publications "year" "desc" }}
+<section class="hero hero-home"><div class="shell hero-grid">
+<div class="hero-copy"><p class="eyebrow"><span class="eyebrow-line"></span> RESEARCH · ENGINEERING · WRITING</p><h1>{{ site.Params.author }}</h1><p class="intro">{{ $profile.intro }}</p><div class="actions"><a class="btn primary" href="/research/">研究与论文 {{ partial "icon.html" "arrow" }}</a><a class="btn" href="/cv/">个人履历</a></div><div class="hero-links"><a href="{{ $profile.orcid }}" target="_blank" rel="me noopener">ORCID <span>0000-0002-0883-1461</span> {{ partial "icon.html" "external" }}</a><a href="{{ site.Params.github }}" target="_blank" rel="noopener">GitHub {{ partial "icon.html" "external" }}</a></div></div>
+<aside class="hero-aside" aria-label="研究方向与成果概览"><p class="aside-label">RESEARCH SNAPSHOT</p><div class="focus-item"><span class="focus-no">01</span><div><strong>视觉推理与表征学习</strong><small>抽象关系 · 双通路网络 · 泛化</small></div></div><div class="focus-item"><span class="focus-no">02</span><div><strong>AI 系统与性能工程</strong><small>GPU / NPU · 算子 · 分布式训练</small></div></div><div class="focus-item"><span class="focus-no">03</span><div><strong>神经信号与决策</strong><small>运动想象 EEG · Riemannian 方法</small></div></div><div class="snapshot-foot"><span><b>{{ len $papers }}</b> 项学术成果</span><span><b>{{ len hugo.Data.projects }}</b> 个开源项目</span></div></aside>
+</div></section>
+<div class="shell home home-grid">
+<section class="home-section home-research">{{ partial "heading.html" (dict "title" "精选研究" "en" "SELECTED PAPERS" "icon" "book" "url" "/research/" "more" "查看全部成果") }}{{ partial "papers.html" (first 3 $papers) }}</section>
+<section class="home-section home-projects">{{ partial "heading.html" (dict "title" "研究与工程实践" "en" "PROJECTS" "icon" "code" "url" "/projects/" "more" "浏览项目") }}{{ partial "projects.html" hugo.Data.projects }}</section>
+<section class="home-section home-writing">{{ partial "heading.html" (dict "title" "最近写作" "en" "TECHNICAL NOTES" "icon" "write" "url" "/posts/" "more" "文章索引") }}<div class="post-list">{{ range first 5 (where site.RegularPages "Section" "posts").ByDate.Reverse }}{{ partial "post.html" . }}{{ end }}</div></section>
+<section class="home-section home-experience">{{ partial "heading.html" (dict "title" "经历与能力" "en" "PROFILE" "icon" "work" "url" "/cv/" "more" "查看履历") }}{{ if $profile.work }}{{ partial "timeline.html" $profile.work }}{{ else }}{{ partial "timeline.html" $profile.practice }}{{ end }}<div class="skill-cloud">{{ range $profile.skills }}<div><strong>{{ .title }}</strong><span>{{ .detail }}</span></div>{{ end }}</div></section>
 </div>
 {{ end }}
+

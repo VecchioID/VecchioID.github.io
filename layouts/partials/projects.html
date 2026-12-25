@@ -1,8 +1,8 @@
 <div class="projects">
   {{ range $i, $item := . }}
     <a class="project" href="{{ .url }}" target="_blank" rel="noopener">
-      <div>{{ partial "icon.html" (index (slice "chip" "layers" "code" "book") (mod $i 4)) }}<h3>{{ .title }}</h3>{{ partial "icon.html" "external" }}</div>
-      <p>{{ .description }}</p>
+      <div class="project-top"><span class="project-icon">{{ partial "icon.html" (index (slice "chip" "layers" "code" "book") (mod $i 4)) }}</span><span class="project-label">{{ .label }}</span>{{ partial "icon.html" "external" }}</div>
+      <h3>{{ .title }}</h3><p>{{ .description }}</p>
       <div class="tags">{{ range .tags }}<span>{{ . }}</span>{{ end }}</div>
     </a>
   {{ end }}

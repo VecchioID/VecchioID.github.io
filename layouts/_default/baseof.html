@@ -8,6 +8,7 @@
   <link rel="canonical" href="{{ .Permalink }}">
   <link rel="icon" href="/assets/mark.svg">
   <link rel="alternate" type="application/rss+xml" href="/posts/index.xml" title="技术博客">
+  <meta name="theme-color" content="#f5f7fa">
   <script>
     let mode;
     try { mode = localStorage.getItem('vecchio-theme') } catch {}
@@ -28,7 +29,7 @@
       <nav id="nav" aria-label="主导航">
         {{ range slice "" "research" "projects" "posts" "cv" }}
           {{ $p := site.GetPage (printf "/%s" .) }}
-          <a href="{{ $p.RelPermalink }}" {{ if or (and $.IsHome (not .)) (and . (eq $.Section .)) }}aria-current="page"{{ end }}>{{ if . }}{{ $p.Title }}{{ else }}首页{{ end }}</a>
+          <a href="{{ $p.RelPermalink }}" {{ if or (and $.IsHome (not .)) (and . (or (eq $.Section .) (and (eq . "posts") (eq $.Kind "page") (eq $.Layout "single")))) }}aria-current="page"{{ end }}>{{ if . }}{{ $p.Title }}{{ else }}首页{{ end }}</a>
         {{ end }}
       </nav>
       <div class="tools">

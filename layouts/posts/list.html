@@ -1,14 +1,11 @@
 {{ define "main" }}
-<div class="shell inner">
+<div class="shell inner posts-page">
   {{ partial "head.html" . }}
+  <section class="write-guide" aria-labelledby="write-guide-title"><div class="guide-heading"><span class="guide-icon">MD</span><div><p class="eyebrow">WRITE ANYWHERE</p><h2 id="write-guide-title">用 Markdown 写作，不绑定编辑器</h2></div></div><p>文章正文是普通 Markdown；图片跟文章放在同一个文件夹。你可以在电脑、手机、GitHub 网页端或任何 Markdown 编辑器里写，网站会自动发布。</p><div class="guide-grid"><div><strong>文章文件</strong><code>content/posts/主题/index.md</code></div><div><strong>配图目录</strong><code>content/posts/主题/images/</code></div><div><strong>正文引用</strong><code>![图注](images/plot.png)</code></div></div><a class="guide-link" href="https://github.com/VecchioID/VecchioID.github.io/blob/main/POSTING.md">查看完整写作与发布指南 {{ partial "icon.html" "arrow" }}</a><span class="guide-hint">最简单开始：在仓库中复制一个文章文件夹，改标题、日期和正文即可。</span></section>
   {{ $cats := slice }}
   {{ range .RegularPages }}{{ range .Params.categories }}{{ $cats = $cats | append . }}{{ end }}{{ end }}
-  <div class="filters" hidden>
-    <label>{{ partial "icon.html" "search" }}<input type="search" id="search" placeholder="搜索文章、分类、标签…" aria-label="搜索文章"></label>
-    <select id="category" aria-label="按分类筛选"><option value="">全部分类</option>{{ range sort (uniq $cats) }}<option>{{ . }}</option>{{ end }}</select>
-    <span id="count" role="status"></span>
-    <button id="reset" hidden>清空筛选</button>
-  </div>
-  {{ range .RegularPages.ByDate.Reverse }}{{ partial "post.html" . }}{{ end }}
+  <div class="filters" hidden><label>{{ partial "icon.html" "search" }}<input type="search" id="search" placeholder="搜索文章、分类、标签…" aria-label="搜索文章"></label><select id="category" aria-label="按分类筛选"><option value="">全部分类</option>{{ range sort (uniq $cats) }}<option>{{ . }}</option>{{ end }}</select><span id="count" role="status"></span><button id="reset" hidden>清空筛选</button></div>
+  <div class="post-list">{{ range .RegularPages.ByDate.Reverse }}{{ partial "post.html" . }}{{ end }}</div>
 </div>
 {{ end }}
+

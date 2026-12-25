@@ -26,7 +26,7 @@ disableKinds = ['taxonomy', 'term']
   author = 'Kai Zhao'
   github = 'https://github.com/VecchioID'
   cv_pdf = '/docs/Kai-Zhao-CV.pdf'
-  description = 'Kai Zhao 的个人主页，分享视觉抽象推理、表示学习、大模型训练和 GPU/NPU 性能优化的研究与实践。'
+  description = 'Kai Zhao 的个人主页：研究成果、工程项目、技术文章与学术履历。'
 
 # The content adapter reads the preserved archive; publish only its new rendering.
 [[module.mounts]]

@@ -5,17 +5,16 @@
   citation: Artificial Intelligence Review 58, 372 (2025).
   doi: 10.1007/s10462-025-11372-x
   code: https://github.com/VecchioID/ICNet
-  pdf: /docs/ICNet.pdf
   image: /assets/icnet.svg
   summary: ICNet 通过互信息约束，让两组表征学习彼此难以预测的特征，再将互补信息交给规则提取模块，用于推断图形之间的抽象关系。
-- title: Learning Visual Abstract Reasoning through Dual-Stream Networks
+- title: Learning visual abstract reasoning through dual-stream networks
   venue: AAAI
   year: 2024
   authors: Kai Zhao, Chang Xu, Bailu Si
   citation: Proceedings of the AAAI Conference on Artificial Intelligence, 38(15), 16979–16988 (2024).
   doi: 10.1609/aaai.v38i15.29641
+  pdf: /docs/papers/dual-stream-networks-2024.pdf
   code: https://github.com/VecchioID/DRNet
-  pdf: /docs/DRNet.pdf
   image: /assets/drnet.svg
   summary: DRNet 借鉴视觉系统的双通路假说，分别提取局部特征与空间信息。模型将两者融合，从上下文图形和候选项中提取规则，求解瑞文矩阵。
 - title: Causal contributions of cell-type-specific circuits in the posterior dorsal striatum to auditory decision-making
@@ -29,7 +28,7 @@
   venue: Multimedia Systems
   year: 2026
   authors: Lei Li, Lijuan Duan, Kai Zhao, Bailu Si
-  citation: Multimedia Systems (2026).
+  citation: Multimedia Systems 32(4), 302 (2026).
   doi: 10.1007/s00530-026-02363-1
   summary: 提出结合双流槽位融合与 Soft Actor-Critic 的音视频导航方法。
 - title: Causal contributions to sensory-based decision-making by cell-type specific circuits in the tail striatum
@@ -38,6 +37,7 @@
   authors: Lele Cui, Shunhang Tang, Kai Zhao, Jingwei Pan, Zhaoran Zhang, Bailu Si, Ning-long Xu
   citation: bioRxiv (2022), 2022.07.30.502110.
   doi: 10.1101/2022.07.30.502110
+  pdf: /docs/papers/sensory-decision-circuits-2022.pdf
   summary: 预印本研究尾侧纹状体细胞类型特异性回路对感觉决策的因果作用。
 - title: Multi-ensemble coordination between the direct and indirect striatal pathways actuates perceptual decisions
   venue: bioRxiv 预印本
@@ -45,4 +45,37 @@
   authors: Lele Cui, Shunhang Tang, Kai Zhao, Jingwei Pan, Zhaoran Zhang, Bailu Si, Ning-long Xu
   citation: bioRxiv (2021), 2021.11.16.468594.
   doi: 10.1101/2021.11.16.468594
-  summary: 预印本探讨纹状体直接与间接通路的多群体协同如何驱动知觉决策。
+  pdf: /docs/papers/striatal-pathways-perceptual-decisions-2021.pdf
+  summary: 研究纹状体直接与间接通路多群体之间的协同活动及其对知觉决策的作用。
+- title: Asymmetrical choice-related ensemble activity in direct and indirect-pathway striatal neurons drives perceptual decisions
+  venue: bioRxiv 预印本
+  year: 2021
+  authors: Lele Cui, Shunhang Tang, Kai Zhao, Jingwei Pan, Zhaoran Zhang, Bailu Si, Ning-long Xu
+  citation: bioRxiv (2021), 2021.11.16.468594.
+  doi: 10.1101/2021.11.16.468594
+  pdf: /docs/papers/striatal-pathways-perceptual-decisions-2021.pdf
+  summary: 研究纹状体直接与间接通路神经元中与选择相关的不对称群体活动及其对知觉决策的作用。
+- title: Motor Imagery EEG Classification Based on Decision Tree Framework and Riemannian Geometry
+  venue: Computational Intelligence and Neuroscience
+  year: 2019
+  authors: Shan Guan, Kai Zhao, Shuning Yang
+  citation: Computational Intelligence and Neuroscience 2019, 5627156 (2019).
+  doi: 10.1155/2019/5627156
+  pdf: /docs/papers/motor-imagery-eeg-2019.pdf
+  summary: 结合决策树框架与黎曼几何进行运动想象脑电信号分类。
+- title: Multiclass Motor Imagery Recognition of Single Joint in Upper Limb Based on NSGA‐II OVO TWSVM
+  venue: Computational Intelligence and Neuroscience
+  year: 2018
+  authors: Shan Guan, Kai Zhao, Fuwang Wang
+  citation: Computational Intelligence and Neuroscience 2018, 6265108 (2018).
+  doi: 10.1155/2018/6265108
+  pdf: /docs/papers/motor-imagery-single-joint-2018.pdf
+  summary: 使用 NSGA-II、OVO 与孪生支持向量机进行上肢单关节运动想象识别。
+- title: Mask-based Predictive Representations for Reinforcement Learning
+  venue: arXiv 预印本
+  year: 2026
+  authors: Kai Zhao
+  citation: arXiv:2607.04153 (2026).
+  doi: 10.48550/arXiv.2607.04153
+  pdf: /docs/papers/mask-predictive-representations-rl-2026.pdf
+  summary: 提出基于掩码预测的自监督表征学习辅助任务，以提升视觉强化学习的样本效率。

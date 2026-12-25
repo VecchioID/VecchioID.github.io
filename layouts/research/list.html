@@ -1,6 +1,7 @@
 {{ define "main" }}
-<div class="shell inner">
+<div class="shell inner research-page">
   {{ partial "head.html" . }}
-  {{ partial "papers.html" hugo.Data.publications }}
+  <div class="research-intro"><div><span class="eyebrow-line"></span><span>PUBLICATION RECORD</span></div><p>论文、预印本与可获取的全文集中列出。每条记录采用相同版式；本地 PDF、DOI 与代码状态按实际可用情况显示。</p><div class="research-count"><strong>{{ len hugo.Data.publications }}</strong><span>项成果</span><span class="dot-sep">·</span><span>按年份倒序</span></div></div>
+  <div class="papers-list">{{ partial "papers.html" hugo.Data.publications }}</div>
 </div>
 {{ end }}

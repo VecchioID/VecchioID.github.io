@@ -18,3 +18,31 @@
   pdf: /docs/DRNet.pdf
   image: /assets/drnet.svg
   summary: DRNet 借鉴视觉系统的双通路假说，分别提取局部特征与空间信息。模型将两者融合，从上下文图形和候选项中提取规则，求解瑞文矩阵。
+- title: Causal contributions of cell-type-specific circuits in the posterior dorsal striatum to auditory decision-making
+  venue: Cell Reports
+  year: 2025
+  authors: Lele Cui, Shunhang Tang, Jingwei Pan, Li Deng, Zhaoran Zhang, Kai Zhao, Bailu Si, Ning-long Xu
+  citation: Cell Reports 44(1), 115084 (2025).
+  doi: 10.1016/j.celrep.2024.115084
+  summary: 研究后背侧纹状体中不同细胞类型回路对听觉决策的因果贡献。
+- title: "DSSNav: dual-stream slot-based fusion via Soft Actor-Critic for audio–visual navigation"
+  venue: Multimedia Systems
+  year: 2026
+  authors: Lei Li, Lijuan Duan, Kai Zhao, Bailu Si
+  citation: Multimedia Systems (2026).
+  doi: 10.1007/s00530-026-02363-1
+  summary: 提出结合双流槽位融合与 Soft Actor-Critic 的音视频导航方法。
+- title: Causal contributions to sensory-based decision-making by cell-type specific circuits in the tail striatum
+  venue: bioRxiv 预印本
+  year: 2022
+  authors: Lele Cui, Shunhang Tang, Kai Zhao, Jingwei Pan, Zhaoran Zhang, Bailu Si, Ning-long Xu
+  citation: bioRxiv (2022), 2022.07.30.502110.
+  doi: 10.1101/2022.07.30.502110
+  summary: 预印本研究尾侧纹状体细胞类型特异性回路对感觉决策的因果作用。
+- title: Multi-ensemble coordination between the direct and indirect striatal pathways actuates perceptual decisions
+  venue: bioRxiv 预印本
+  year: 2021
+  authors: Lele Cui, Shunhang Tang, Kai Zhao, Jingwei Pan, Zhaoran Zhang, Bailu Si, Ning-long Xu
+  citation: bioRxiv (2021), 2021.11.16.468594.
+  doi: 10.1101/2021.11.16.468594
+  summary: 预印本探讨纹状体直接与间接通路的多群体协同如何驱动知觉决策。

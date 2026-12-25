@@ -311,6 +311,14 @@ body { font-family: Inter, ui-sans-serif, -apple-system, BlinkMacSystemFont, "Se
 .papers-list .paper-summary { max-width:860px; font-size:14px; line-height:1.75; }
 .papers-list .authors,.papers-list .citation { font-size:13px; }
 .papers-list .links { margin-top:13px; }
+.film-link { display:inline-flex; gap:5px; align-items:center; color:var(--accent); font-weight:550; }
+.film-link:hover,.paper-film summary:hover { text-decoration:underline; }
+.paper-film { max-width:800px; margin:20px 0 0; font-size:13px; }
+.paper-film video { display:block; width:100%; height:auto; aspect-ratio:16/9; border-radius:6px; background:#091729; }
+.film-meta { display:flex; flex-wrap:wrap; justify-content:space-between; gap:4px 12px; margin:10px 0 4px; }
+.paper-film summary { color:var(--accent); cursor:pointer; margin-top:6px; }
+.paper-film details p { margin-top:8px; }
+@media print { .paper-film,.film-link { display:none; } }
 .cv-head { margin-bottom:32px; }
 .cv-layout { display:grid; grid-template-columns:minmax(0,1fr) 265px; gap:clamp(35px,6vw,80px); }
 .cv-layout section { margin:0 0 35px; }

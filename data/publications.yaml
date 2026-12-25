@@ -62,7 +62,18 @@
   citation: Computational Intelligence and Neuroscience 2019, 5627156 (2019).
   doi: 10.1155/2019/5627156
   pdf: /docs/papers/motor-imagery-eeg-2019.pdf
-  summary: 结合决策树框架与黎曼几何进行运动想象脑电信号分类。
+  summary: 同样是想象左手、右手、脚或舌的运动，不同人最容易区分的动作并不相同。我们按每个人的分类表现安排决策树的判断顺序，并比较了两种基于黎曼几何的分类方法。
+  video:
+    id: eeg-method
+    title: 从脑电识别运动想象
+    duration: "01:04"
+    description: 波形和几何图为示意。受试者排序与平均 Kappa 引自论文表 1、表 6，非独立复现结果。
+    transcript: |
+      在 BCI Competition IV 2a 数据集上，取提示后 0.5 至 2.5 秒的 22 导脑电，保留 8–30 Hz。每次试验得到一张 22 × 22 的空间协方差矩阵。第一种方法经过判别滤波，比较样本与各类黎曼均值的距离；第二种方法把矩阵映射到切空间，用 SJGDA 筛选特征并降维，再由 5 个近邻投票。
+
+      以第一种方法为例，论文表 1 中，A01 区分右手与其余动作的准确率最高（89.26%），而 A02 最容易区分脚（83.44%）。所以 A01 先判右手，再判舌。如果两次都未命中，末节点仍对全部四类两两比较，先前漏判的类别还有机会被选中。
+
+      论文表 6 报告 9 名受试者的四分类平均 Kappa：SSDT-FGMDRM 为 0.589，SSDT-KNN 为 0.607。两者的差异未达到统计显著性（p = 0.8632）。
 - title: Multiclass Motor Imagery Recognition of Single Joint in Upper Limb Based on NSGA‐II OVO TWSVM
   venue: Computational Intelligence and Neuroscience
   year: 2018
